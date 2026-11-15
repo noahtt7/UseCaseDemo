@@ -1,0 +1,9 @@
+id,supplier_id,severity,message,created_date,acknowledged
+ALT-007,SUP-015,Medium,Financial: Routine supplier review finding,2026-08-29,False
+ALT-004,SUP-002,Medium,Financial: Credit rating downgraded by one notch,2026-10-11,False
+ALT-005,SUP-006,Medium,Geopolitical: Routine supplier review finding,2026-08-18,False
+ALT-003,SUP-001,Medium,Capacity: Supplier reported reduced wafer allocation for Q4,2026-09-10,False
+ALT-002,SUP-001,High,Quality defect: Solder joint defects found in incoming inspection of lot 4471,2026-10-21,False
+ALT-006,SUP-014,Medium,Quality defect: Routine supplier review finding,2026-10-18,False
+ALT-008,SUP-001,High,On-time delivery fell below the 85% threshold,2026-09-30,False
+ALT-001,SUP-001,High,Delivery delay: Port congestion at Shenzhen is delaying outbound shipments,2026-10-02,False

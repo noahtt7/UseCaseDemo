@@ -1,0 +1,21 @@
+risk_id,supplier_id,risk_type,severity,description,detected_date,is_resolved,ingested_at
+RSK-014,SUP-017,Geopolitical,L,Routine supplier review finding,2026-11-08,yes,2026-11-12 06:12:23
+RSK-008,SUP-009,capacity  ,L,Routine supplier review finding,08-Nov-2026,true,2026-11-12 06:03:24
+RSK-010,SUP-011,Quality defect,Low,Routine supplier review finding,2026-09-18,FALSE,2026-11-09 06:15:32
+RSK-010,SUP-011,Quality,low,Routine supplier review finding,18-Sep-2026,Y,2026-11-12 06:40:35
+RSK-007,SUP-006,Geopolitical,MED,Routine supplier review finding  ,18-Aug-2026,N,2026-11-12 06:33:36
+RSK-005, SUP-002,financial,M,Credit rating downgraded by one notch,2026-10-11,N,2026-11-12 06:35:15
+RSK-004,sup-001,delivery_delay,Low,Single late shipment due to customs inspection,14-Aug-2026,1,2026-11-12 06:04:32
+RSK-004,SUP-001,Delivery delay,Low,Single late shipment due to customs inspection,2026-08-14,FALSE,2026-11-09 06:10:56
+RSK-006,SUP-005,Delivery delay,Low,Routine supplier review finding,2026-10-30,FALSE,2026-11-09 06:15:14
+RSK-015,SUP-020,capacity, L,Routine supplier review finding,2026-09-02,FALSE,2026-11-12 06:28:54
+RSK-001,SUP-001,delivery_delay,High,Port congestion at Shenzhen is delaying outbound shipments,2026-10-02,N,2026-11-12 06:21:53
+RSK-012,SUP-014,Quality defect,MED,Routine supplier review finding,18-Oct-2026,N,2026-11-12 06:31:39
+RSK-014,SUP-017,Geopolitical,Low,Routine supplier review finding,2026-11-08,FALSE,2026-11-09 06:16:03
+RSK-006,sup-005,delivery_delay,low,Routine supplier review finding,2026-10-30,true,2026-11-12 06:32:01
+RSK-009,sup-010,FINANCIAL,L,Routine supplier review finding,2026-09-28,no,2026-11-12 06:00:24
+RSK-013,SUP-015,financial,medium,Routine supplier review finding,29-Aug-2026,false,2026-11-12 06:16:50
+RSK-008,SUP-009,Capacity,Low,Routine supplier review finding,2026-11-08,FALSE,2026-11-09 06:07:08
+RSK-003,SUP-001,Capacity,M,Supplier reported reduced wafer allocation for Q4,2026-09-10,0,2026-11-12 06:40:35
+RSK-011,sup-013,DELIVERY DELAY,low,Routine supplier review finding,09/21/2026,0,2026-11-12 06:31:25
+RSK-002,SUP-001,QUALITY DEFECT,High,Solder joint defects found in incoming inspection of lot 4471,21-Oct-2026,false,2026-11-12 06:27:16

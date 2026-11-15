@@ -1,0 +1,26 @@
+supplier_id,supplier_name,category,region,contact_email,contract_status,ingested_at
+SUP-003,ORION SEMICONDUCTOR,semiconductors,North America,c.okafor@orionsemi.example,Active,2026-11-12 06:09:50
+SUP-015,Zenith Semiconductor,Semiconductors,EUROPE,m.garcia@zenithsemi.example,ACTIVE,2026-11-12 06:26:47
+sup-014,Ironwood Power Cells,batteries,north america,a.novak@ironwoodcells.example,ACTIVE,2026-11-12 06:08:34
+SUP-013,Voltaic Energy,Batteries,APAC,l.berg@voltaicenergy.example,ACTIVE,2026-11-12 06:33:06
+SUP-006,Brightline Capacitors,passive components,europe,old.contact@brightlinecaps.example,Active,2026-11-09 06:43:26
+SUP-002,HALDEN CIRCUITS,PCBs,EU,s.tanaka@haldencircuits.example,ACTIVE,2026-11-12 06:39:23
+sup-018,Falcon Interconnect,connectors,Asia Pacific,r.patel@falconinterconnect.example,expired  ,2026-11-12 06:33:19
+SUP-002,Halden Circuits,PCB,EU,old.contact@haldencircuits.example,Active,2026-11-09 06:24:16
+SUP-011,Lumen Display Co,Displays,Asia Pacific,M.GARCIA@LUMENDISPLAY.EXAMPLE,Active,2026-11-12 06:33:53
+,Unknown Trading Co,Connectors,Europe,n/a,Active,2026-11-12 06:27:21
+SUP-006,Brightline Capacitors,passive components,EU,r.patel@brightlinecaps.example,Active  ,2026-11-12 06:20:29
+SUP-010,Pinnacle Connectors,connectors,N. America,s.tanaka@pinnacleconn.example,ACTIVE,2026-11-12 06:31:31
+sup-020, Ember Battery Systems,BATTERIES,EU,s.tanaka@emberbattery.example,Active,2026-11-12 06:20:20
+SUP-004,Kestrel Microsystems,semiconductors,Asia-Pacific,l.berg@kestrelmicro.example,ACTIVE,2026-11-12 06:06:39
+SUP-005,POLARIS PASSIVES,Passive Components,APAC,m.garcia@polarispassives.example,ACTIVE,2026-11-12 06:21:26
+SUP-001,Meridian Components,Semiconductors,Asia Pacific,old.contact@meridian-components.example,Active,2026-11-09 06:35:23
+SUP-009,NORDIC CONNECT,Connectors,europe,c.okafor@nordicconnect.example, ACTIVE,2026-11-12 06:49:54
+SUP-019 ,Summit Display Tech,Displays,NA,J.LIN@SUMMITDISPLAY.EXAMPLE,active,2026-11-12 06:32:40
+SUP-001,MERIDIAN COMPONENTS,semiconductors,Asia-Pacific,R.PATEL@MERIDIAN-COMPONENTS.EXAMPLE, under review,2026-11-12 06:06:11
+SUP-012,Vivid Optics,Displays,asia-pacific,t.nguyen@vividoptics.example,UNDER REVIEW,2026-11-12 06:24:29
+SUP-016,Cobalt Resistors,PASSIVE COMPONENTS,North America,r.patel@cobaltresistors.example,Active,2026-11-12 06:07:30
+SUP-017,AURORA PCB GROUP,PCBs,APAC,l.berg@aurorapcb.example,active,2026-11-12 06:04:48
+SUP-007,Atlas Board Works,PCB,North America,A.NOVAK@ATLASBOARD.EXAMPLE,active,2026-11-12 06:23:21
+SUP-008, Sakura Flex Circuits,PCBs,Asia Pacific,r.patel@sakuraflex.example,active,2026-11-12 06:39:35
+SUP-010,Pinnacle Connectors,Connectors,NA,old.contact@pinnacleconn.example,Active,2026-11-09 06:16:20

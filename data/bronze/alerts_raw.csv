@@ -1,0 +1,9 @@
+alert_id,supplier_id,severity,message,created_date,acknowledged,ingested_at
+ALT-007, SUP-015,medium,Financial: Routine supplier review finding,08/29/2026,FALSE,2026-11-12 06:46:21
+ALT-004,sup-002,MED,Financial: Credit rating downgraded by one notch,10/11/2026,no,2026-11-12 06:42:59
+ALT-003,SUP-001,Medium,Capacity: Supplier reported reduced wafer allocation for Q4,2026-09-10,false,2026-11-12 06:01:22
+ALT-002,SUP-001,High,Quality defect: Solder joint defects found in incoming inspection of lot 4471,2026-10-21,0,2026-11-12 06:43:35
+ALT-006,SUP-014,M,Quality defect: Routine supplier review finding,2026-10-18,N,2026-11-12 06:46:23
+ALT-001,SUP-001,high, Delivery delay: Port congestion at Shenzhen is delaying outbound shipments,02-Oct-2026,FALSE,2026-11-12 06:38:36
+ALT-005,SUP-006,Medium,Geopolitical: Routine supplier review finding,2026-08-18,false,2026-11-12 06:26:17
+ALT-008,SUP-001,H,On-time delivery fell below the 85% threshold,2026-09-30,false,2026-11-12 06:06:05

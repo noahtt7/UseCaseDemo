@@ -1,0 +1,6 @@
+id,supplier_id,severity
+RISK001,SUP001,High
+RISK002,SUP001,Medium
+RISK003,SUP001,Medium
+RISK004,SUP003,High
+RISK005,SUP004,Low
