@@ -1,25 +1,93 @@
+import openAlertsCsv from "./data/open_alerts.csv?raw";
+import purchaseOrdersCsv from "./data/purchase_orders.csv?raw";
+import shipmentsCsv from "./data/shipments.csv?raw";
 import { querySuppliers } from "./data/suppliers";
 import type {
   SupplierOverviewData,
   RiskEventRecord,
   CorrectiveActionRecord,
+  PurchaseOrderRecord,
+  ShipmentRecord,
   MonthlyMetricPoint,
 } from "./supplier-overview/types";
 import type { SupplierObject } from "./suppliers/types";
 
-// Seeded from your real open_alerts.csv
-const INITIAL_RISK_EVENTS: RiskEventRecord[] = [
-  { eventId: "ALT-002", supplierId: "SUP-001", category: "Quality", severity: "High", description: "Quality defect: Solder joint defects found in incoming inspection of lot 4471", detectedDate: "2026-10-21", status: "Open" },
-  { eventId: "ALT-001", supplierId: "SUP-001", category: "Delivery", severity: "High", description: "Delivery delay: Port congestion at Shenzhen is delaying outbound shipments", detectedDate: "2026-10-02", status: "Open" },
-  { eventId: "ALT-008", supplierId: "SUP-001", category: "Delivery", severity: "High", description: "On-time delivery fell below the 85% threshold", detectedDate: "2026-09-30", status: "Open" },
-  { eventId: "ALT-006", supplierId: "SUP-014", category: "Quality", severity: "Medium", description: "Quality defect: Routine supplier review finding", detectedDate: "2026-10-18", status: "Open" },
-  { eventId: "ALT-004", supplierId: "SUP-002", category: "Financial", severity: "Medium", description: "Financial: Credit rating downgraded by one notch", detectedDate: "2026-10-11", status: "Open" },
-  { eventId: "ALT-003", supplierId: "SUP-002", category: "Delivery", severity: "Medium", description: "Delivery delay: Customs clearance backlog in Rotterdam", detectedDate: "2026-09-24", status: "Open" },
-  { eventId: "ALT-005", supplierId: "SUP-015", category: "Geopolitical", severity: "Low", description: "Export license renewal pending regulatory review", detectedDate: "2026-10-14", status: "Open" },
-  { eventId: "ALT-007", supplierId: "SUP-013", category: "Quality", severity: "Low", description: "Minor packaging labeling variance noted at receiving dock", detectedDate: "2026-10-05", status: "Open" },
-];
+function parseCsvRows(csvText: string): Record<string, string>[] {
+  const lines = csvText.trim().split(/\r?\n/);
+  if (lines.length < 2) return [];
 
-const INITIAL_CORRECTIVE_ACTIONS: CorrectiveActionRecord[] = [
+  const splitLine = (line: string): string[] => {
+    const out: string[] = [];
+    let cur = "";
+    let inQuotes = false;
+    for (const ch of line) {
+      if (ch === '"') {
+        inQuotes = !inQuotes;
+      } else if (ch === "," && !inQuotes) {
+        out.push(cur.trim());
+        cur = "";
+      } else {
+        cur += ch;
+      }
+    }
+    out.push(cur.trim());
+    return out;
+  };
+
+  const headers = splitLine(lines[0]);
+  return lines.slice(1).map((line) => {
+    const cols = splitLine(line);
+    return Object.fromEntries(headers.map((h, i) => [h, cols[i] ?? ""]));
+  });
+}
+
+function inferRiskCategory(message: string): RiskEventRecord["category"] {
+  const m = message.toLowerCase();
+  if (m.startsWith("quality")) return "Quality";
+  if (m.startsWith("financial")) return "Financial";
+  if (m.startsWith("geopolitical")) return "Geopolitical";
+  if (m.startsWith("capacity")) return "Capacity";
+  return "Delivery";
+}
+
+// 1. Hydrate RiskEvents directly from Gold open_alerts.csv
+let riskEventsStore: RiskEventRecord[] = parseCsvRows(openAlertsCsv).map((r) => ({
+  eventId: r.alert_id,
+  supplierId: r.supplier_id,
+  category: inferRiskCategory(r.message),
+  severity: (r.severity as RiskEventRecord["severity"]) || "Medium",
+  description: r.message,
+  detectedDate: r.created_date,
+  status: "Open",
+}));
+
+// 2. Hydrate PurchaseOrders directly from Silver purchase_orders.csv
+const ALL_PURCHASE_ORDERS: PurchaseOrderRecord[] = parseCsvRows(purchaseOrdersCsv).map((r) => ({
+  poNumber: r.po_number,
+  supplierId: r.supplier_id,
+  value: Number(r.value) || 0,
+  status: (r.status as PurchaseOrderRecord["status"]) || "Open",
+  orderDate: r.order_date,
+  expectedDeliveryDate: r.expected_delivery_date,
+  actualDeliveryDate: r.actual_delivery_date || null,
+}));
+
+// 3. Hydrate Shipments directly from Silver shipments.csv
+const ALL_SHIPMENTS: ShipmentRecord[] = parseCsvRows(shipmentsCsv).map((r) => ({
+  id: r.id,
+  poNumber: r.po_number,
+  supplierId: r.supplier_id,
+  origin: r.origin,
+  destination: r.destination,
+  carrier: r.carrier,
+  status: (r.status as ShipmentRecord["status"]) || "Planned",
+  plannedShipDate: r.planned_ship_date,
+  plannedArrivalDate: r.planned_arrival_date,
+  actualShipDate: r.actual_ship_date || null,
+  actualArrivalDate: r.actual_arrival_date || null,
+}));
+
+let correctiveActionsStore: CorrectiveActionRecord[] = [
   {
     actionId: "CAPA-104",
     supplierId: "SUP-001",
@@ -32,34 +100,38 @@ const INITIAL_CORRECTIVE_ACTIONS: CorrectiveActionRecord[] = [
   },
 ];
 
-// In-memory store so Ontology Actions persist across tab switches during your live demo
-let riskEventsStore = [...INITIAL_RISK_EVENTS];
-let correctiveActionsStore = [...INITIAL_CORRECTIVE_ACTIONS];
-
 const MONTHS = [
-  "2025-12", "2026-01", "2026-02", "2026-03", "2026-04", "2026-05",
-  "2026-06", "2026-07", "2026-08", "2026-09", "2026-10", "2026-11",
+  "2026-05", "2026-06", "2026-07", "2026-08", "2026-09", "2026-10", "2026-11",
 ];
 
-function buildMonthlySeries(supplier: SupplierObject): MonthlyMetricPoint[] {
-  // Deterministic trajectory anchored to each supplier's real Nov 2026 Gold metrics
+function buildMonthlySeries(
+  supplier: SupplierObject,
+  supplierPos: PurchaseOrderRecord[]
+): MonthlyMetricPoint[] {
+  // Aggregate real monthly spend from purchase_orders.csv by order_date month
+  const spendByMonth = new Map<string, number>();
+  for (const po of supplierPos) {
+    const ym = po.orderDate.slice(0, 7);
+    spendByMonth.set(ym, (spendByMonth.get(ym) ?? 0) + po.value);
+  }
+
   const endOtd = supplier.latestOnTimeRate;
-  const baseMonthlySpend = supplier.openPoValue > 0 ? supplier.openPoValue / 2.2 : 45000;
   const seed = parseInt(supplier.supplierId.replace(/\D/g, ""), 10) || 1;
 
   return MONTHS.map((month, idx) => {
-    const progress = idx / (MONTHS.length - 1); // 0 -> 1
-    const startOtd = supplier.riskLevel === "high" ? 0.91 : Math.min(0.98, endOtd + 0.02);
+    const progress = idx / (MONTHS.length - 1);
+    const startOtd = supplier.riskLevel === "High" ? 0.91 : Math.min(0.98, endOtd + 0.02);
     const wave = Math.sin(idx + seed) * 0.012;
     const otdRate =
       idx === MONTHS.length - 1
         ? endOtd
         : Number(Math.max(0.65, Math.min(0.995, startOtd + (endOtd - startOtd) * progress + wave)).toFixed(3));
 
-    const spendWave = 1 + Math.cos(idx * 0.8 + seed) * 0.22;
-    const spend = Math.round(baseMonthlySpend * spendWave);
-
-    return { month, otdRate, spend };
+    return {
+      month,
+      otdRate,
+      spend: spendByMonth.get(month) ?? 0,
+    };
   });
 }
 
@@ -67,17 +139,17 @@ function buildAipSummary(supplier: SupplierObject, events: RiskEventRecord[]) {
   const otdPct = (supplier.latestOnTimeRate * 100).toFixed(1);
   const openCount = events.filter((e) => e.status === "Open").length;
 
-  if (supplier.riskLevel === "high") {
+  if (supplier.riskLevel === "High") {
     return {
       headline: `Escalation Recommended — Elevated Risk (${supplier.latestRiskScore}/100)`,
-      narrative: `${supplier.name} holds $${supplier.openPoValue.toLocaleString()} across ${supplier.openPoCount} open POs with on-time delivery deteriorating to ${otdPct}% (below the 85.0% SLA threshold). ${openCount} active risk events are logged, led by quality and logistics disruptions.`,
-      recommendation: "Enforce pre-shipment inspection gates and evaluate secondary allocation within " + supplier.category + ".",
+      narrative: `${supplier.name} holds $${supplier.openPoValue.toLocaleString()} across ${supplier.openPoCount} open POs with on-time delivery at ${otdPct}% (below the 85.0% SLA threshold). ${openCount} active risk events are logged, including quality and capacity alerts.`,
+      recommendation: `Enforce pre-shipment inspection gates and evaluate secondary allocation within ${supplier.category}.`,
     };
   }
-  if (supplier.riskLevel === "medium") {
+  if (supplier.riskLevel === "Medium") {
     return {
       headline: `Active Watch — Moderate Exposure (${supplier.latestRiskScore}/100)`,
-      narrative: `${supplier.name} is operating at ${otdPct}% OTD with $${supplier.openPoValue.toLocaleString()} in open commitments. Risk score (${supplier.latestRiskScore}) warrants routine milestone tracking.`,
+      narrative: `${supplier.name} is operating at ${otdPct}% OTD with $${supplier.openPoValue.toLocaleString()} in open commitments. Composite risk score (${supplier.latestRiskScore}) warrants routine milestone tracking.`,
       recommendation: "Maintain bi-weekly cadence review and monitor open risk items through next delivery cycle.",
     };
   }
@@ -91,21 +163,29 @@ function buildAipSummary(supplier: SupplierObject, events: RiskEventRecord[]) {
 export async function getSupplierOverview(supplierId: string): Promise<SupplierOverviewData> {
   const all = await querySuppliers();
   const supplier = all.find((s) => s.supplierId === supplierId) ?? all[0];
+
+  const purchaseOrders = ALL_PURCHASE_ORDERS
+    .filter((po) => po.supplierId === supplier.supplierId)
+    .sort((a, b) => b.orderDate.localeCompare(a.orderDate));
+
+  const shipments = ALL_SHIPMENTS
+    .filter((s) => s.supplierId === supplier.supplierId)
+    .sort((a, b) => b.plannedShipDate.localeCompare(a.plannedShipDate));
+
   const riskEvents = riskEventsStore.filter((e) => e.supplierId === supplier.supplierId);
   const correctiveActions = correctiveActionsStore.filter((a) => a.supplierId === supplier.supplierId);
 
   return {
     supplier,
-    monthlyTrend: buildMonthlySeries(supplier),
+    monthlyTrend: buildMonthlySeries(supplier, purchaseOrders),
     riskEvents,
     correctiveActions,
+    purchaseOrders,
+    shipments,
     aipSummary: buildAipSummary(supplier, riskEvents),
   };
 }
 
-/**
- * FR-03.6: Governed Ontology Action — Flag Supplier (creates auditable Alert/RiskEvent)
- */
 export async function executeFlagSupplierAction(input: {
   supplierId: string;
   category: RiskEventRecord["category"];
@@ -125,9 +205,6 @@ export async function executeFlagSupplierAction(input: {
   return newEvent;
 }
 
-/**
- * FR-03.7: Governed Ontology Action — Create Corrective Action (CAPA)
- */
 export async function executeCreateCorrectiveAction(input: {
   supplierId: string;
   title: string;

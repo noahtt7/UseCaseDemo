@@ -11,7 +11,7 @@ export interface MonthlyMetricPoint {
 export interface RiskEventRecord {
   eventId: string;
   supplierId: string;
-  category: "Delivery" | "Quality" | "Financial" | "Geopolitical";
+  category: "Delivery" | "Quality" | "Financial" | "Geopolitical" | "Capacity";
   severity: "High" | "Medium" | "Low";
   description: string;
   detectedDate: string;
@@ -29,11 +29,37 @@ export interface CorrectiveActionRecord {
   createdAt: string;
 }
 
+export interface PurchaseOrderRecord {
+  poNumber: string;
+  supplierId: string;
+  value: number;
+  status: "Delivered" | "Shipped" | "Open" | "Delayed";
+  orderDate: string;
+  expectedDeliveryDate: string;
+  actualDeliveryDate: string | null;
+}
+
+export interface ShipmentRecord {
+  id: string;
+  poNumber: string;
+  supplierId: string;
+  origin: string;
+  destination: string;
+  carrier: string;
+  status: "Delivered" | "In Transit" | "Planned" | "Delayed";
+  plannedShipDate: string;
+  plannedArrivalDate: string;
+  actualShipDate: string | null;
+  actualArrivalDate: string | null;
+}
+
 export interface SupplierOverviewData {
   supplier: SupplierObject;
   monthlyTrend: MonthlyMetricPoint[];
   riskEvents: RiskEventRecord[];
   correctiveActions: CorrectiveActionRecord[];
+  purchaseOrders: PurchaseOrderRecord[];
+  shipments: ShipmentRecord[];
   aipSummary: {
     headline: string;
     narrative: string;

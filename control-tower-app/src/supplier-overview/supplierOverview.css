@@ -224,3 +224,159 @@
   .prop-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .charts-grid { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* ---------- Status Pills (POs & Shipments) ---------- */
+.status-pill {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  background: var(--wash);
+  color: var(--ink);
+}
+.status-pill.st-delivered { color: var(--good); }
+.status-pill.st-shipped,
+.status-pill.st-in-transit { color: var(--navy); }
+.status-pill.st-open,
+.status-pill.st-planned { color: var(--muted); }
+.status-pill.st-delayed { color: var(--high); }
+
+.tab-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.filter-chip {
+  padding: 4px 10px;
+  font: inherit;
+  font-size: 0.82rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--muted);
+  cursor: pointer;
+}
+.filter-chip.active {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: #ffffff;
+  font-weight: 500;
+}
+
+/* ---------- Gantt Timeline ---------- */
+.gantt-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+.gantt-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.gantt-swatch {
+  width: 14px;
+  height: 8px;
+  border-radius: 2px;
+  display: inline-block;
+}
+.gantt-swatch.planned { background: var(--wash); border: 1px solid var(--muted); }
+.gantt-swatch.actual-ok { background: var(--good); }
+.gantt-swatch.actual-transit { background: var(--navy); }
+.gantt-swatch.actual-delayed { background: var(--high); }
+
+.gantt-wrap {
+  overflow-x: auto;
+  border-top: 1px solid var(--line);
+}
+
+.gantt-header,
+.gantt-row {
+  display: grid;
+  grid-template-columns: 220px minmax(540px, 1fr);
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+}
+
+.gantt-header {
+  padding: 8px 0;
+  font-size: 0.78rem;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.gantt-meta {
+  padding: 8px 12px 8px 0;
+  font-size: 0.84rem;
+}
+.gantt-meta strong {
+  display: block;
+  font-size: 0.86rem;
+}
+.gantt-meta span {
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.gantt-track {
+  position: relative;
+  height: 36px;
+  display: flex;
+  align-items: center;
+}
+
+.gantt-axis-months {
+  position: relative;
+  height: 18px;
+}
+.gantt-month-tick {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.gantt-today {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1.5px;
+  background: var(--high);
+  opacity: 0.75;
+  z-index: 3;
+}
+
+.gantt-bar-planned {
+  position: absolute;
+  top: 6px;
+  height: 10px;
+  background: var(--wash);
+  border: 1px solid var(--muted);
+  border-radius: 2px;
+  z-index: 1;
+}
+
+.gantt-bar-actual {
+  position: absolute;
+  top: 19px;
+  height: 10px;
+  border-radius: 2px;
+  z-index: 2;
+}
+.gantt-bar-actual.st-delivered { background: var(--good); }
+.gantt-bar-actual.st-in-transit { background: var(--navy); }
+.gantt-bar-actual.st-delayed { background: var(--high); }
