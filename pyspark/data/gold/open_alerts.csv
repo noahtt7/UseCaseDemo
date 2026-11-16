@@ -1,0 +1,9 @@
+alert_id,supplier_id,supplier_name,severity,message,created_date
+ALT-002,SUP-001,Meridian Components,High,Quality defect: Solder joint defects found in incoming inspection of lot 4471,2026-10-21
+ALT-001,SUP-001,Meridian Components,High,Delivery delay: Port congestion at Shenzhen is delaying outbound shipments,2026-10-02
+ALT-008,SUP-001,Meridian Components,High,On-time delivery fell below the 85% threshold,2026-09-30
+ALT-006,SUP-014,Ironwood Power Cells,Medium,Quality defect: Routine supplier review finding,2026-10-18
+ALT-004,SUP-002,Halden Circuits,Medium,Financial: Credit rating downgraded by one notch,2026-10-11
+ALT-003,SUP-001,Meridian Components,Medium,Capacity: Supplier reported reduced wafer allocation for Q4,2026-09-10
+ALT-007,SUP-015,Zenith Semiconductor,Medium,Financial: Routine supplier review finding,2026-08-29
+ALT-005,SUP-006,Brightline Capacitors,Medium,Geopolitical: Routine supplier review finding,2026-08-18

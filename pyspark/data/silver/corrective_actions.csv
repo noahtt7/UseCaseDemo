@@ -1,0 +1,8 @@
+id,supplier_id,risk_event_id,description,owner,status,due_date
+CAP-002,SUP-001,RSK-001,Qualify an alternate carrier route avoiding Shenzhen port,Logistics,Open,2026-11-20
+CAP-006,SUP-005,,Annual supplier scorecard follow-up,Category Management,In Progress,2026-11-03
+CAP-007,SUP-006,,Annual supplier scorecard follow-up,Category Management,In Progress,2026-11-09
+CAP-004,SUP-003,,Annual supplier scorecard follow-up,Category Management,In Progress,2026-12-02
+CAP-005,SUP-004,,Annual supplier scorecard follow-up,Category Management,Closed,2026-11-12
+CAP-003,SUP-002,RSK-005,Request updated financial statements and review payment terms,Category Management,Open,2026-11-25
+CAP-001,SUP-001,RSK-002,Run on-site quality audit and root-cause analysis for lot 4471,Supplier Quality,In Progress,2026-11-27

@@ -1,0 +1,7 @@
+category_id,category_name,total_spend,po_count,share
+CAT-SEMI,Semiconductors,17765929.0,82,0.548
+CAT-PCB,PCBs,5688105.0,37,0.175
+CAT-BATT,Batteries,5486448.5,28,0.169
+CAT-DISP,Displays,2557067.0,19,0.079
+CAT-CONN,Connectors,902183.0,28,0.028
+CAT-PASS,Passive Components,31495.5,26,0.001

@@ -1,0 +1,21 @@
+id,name,category_id,region_name,contact,contract_status
+SUP-017,Aurora PCB Group,CAT-PCB,Asia-Pacific,l.berg@aurorapcb.example,Active
+SUP-004,Kestrel Microsystems,CAT-SEMI,Asia-Pacific,l.berg@kestrelmicro.example,Active
+SUP-007,Atlas Board Works,CAT-PCB,North America,a.novak@atlasboard.example,Active
+SUP-013,Voltaic Energy,CAT-BATT,Asia-Pacific,l.berg@voltaicenergy.example,Active
+SUP-012,Vivid Optics,CAT-DISP,Asia-Pacific,t.nguyen@vividoptics.example,Under Review
+SUP-019,Summit Display Tech,CAT-DISP,North America,j.lin@summitdisplay.example,Active
+SUP-006,Brightline Capacitors,CAT-PASS,Europe,r.patel@brightlinecaps.example,Active
+SUP-016,Cobalt Resistors,CAT-PASS,North America,r.patel@cobaltresistors.example,Active
+SUP-009,Nordic Connect,CAT-CONN,Europe,c.okafor@nordicconnect.example,Active
+SUP-011,Lumen Display Co,CAT-DISP,Asia-Pacific,m.garcia@lumendisplay.example,Active
+SUP-008,Sakura Flex Circuits,CAT-PCB,Asia-Pacific,r.patel@sakuraflex.example,Active
+SUP-020,Ember Battery Systems,CAT-BATT,Europe,s.tanaka@emberbattery.example,Active
+SUP-018,Falcon Interconnect,CAT-CONN,Asia-Pacific,r.patel@falconinterconnect.example,Expired
+SUP-014,Ironwood Power Cells,CAT-BATT,North America,a.novak@ironwoodcells.example,Active
+SUP-002,Halden Circuits,CAT-PCB,Europe,s.tanaka@haldencircuits.example,Active
+SUP-003,Orion Semiconductor,CAT-SEMI,North America,c.okafor@orionsemi.example,Active
+SUP-010,Pinnacle Connectors,CAT-CONN,North America,s.tanaka@pinnacleconn.example,Active
+SUP-015,Zenith Semiconductor,CAT-SEMI,Europe,m.garcia@zenithsemi.example,Active
+SUP-001,Meridian Components,CAT-SEMI,Asia-Pacific,r.patel@meridian-components.example,Under Review
+SUP-005,Polaris Passives,CAT-PASS,Asia-Pacific,m.garcia@polarispassives.example,Active

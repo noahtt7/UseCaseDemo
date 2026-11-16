@@ -1,0 +1,6 @@
+_reject,_raw
+invalid_supplier_id,"{""po_number"":""PO-91101"",""total_value"":""$8,300.00"",""po_status"":""Open"",""order_date"":""2026-11-03"",""expected_delivery_date"":""2026-12-20"",""ingested_at"":""2026-11-12 06:13:10""}"
+invalid_supplier_id,"{""po_number"":""PO-90101"",""total_value"":""8300"",""po_status"":""Open"",""order_date"":""2026-11-03"",""expected_delivery_date"":""2026-12-20"",""ingested_at"":""2026-11-12 06:01:26""}"
+unknown_supplier_id,"{""po_number"":""PO-90001"",""supplier_id"":""SUP-099"",""total_value"":""$12,500.00"",""po_status"":""Open"",""order_date"":""2026-11-01"",""expected_delivery_date"":""2026-12-15"",""ingested_at"":""2026-11-12 06:36:03""}"
+unknown_supplier_id,"{""po_number"":""PO-91001"",""supplier_id"":""SUP-099"",""total_value"":""12,500.00"",""po_status"":""Open"",""order_date"":""2026-11-01"",""expected_delivery_date"":""2026-12-15"",""ingested_at"":""2026-11-12 06:34:40""}"
+unknown_supplier_id,"{""po_number"":""PO-92001"",""supplier_id"":""SUP-099"",""total_value"":""12500"",""po_status"":""Open"",""order_date"":""2026-11-01"",""expected_delivery_date"":""2026-12-15"",""ingested_at"":""2026-11-12 06:24:09""}"

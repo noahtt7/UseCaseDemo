@@ -1,0 +1,255 @@
+{
+  "asOfDate": "2026-11-13",
+  "kpis": {
+    "openPurchaseOrders": {
+      "count": 46,
+      "value": 6953868.5
+    },
+    "onTimeDelivery": {
+      "month": "2026-11",
+      "rate": 0.898,
+      "previousMonth": "2026-10",
+      "previousRate": 0.9,
+      "target": 0.85
+    },
+    "activeSuppliers": {
+      "active": 17,
+      "total": 20
+    },
+    "alerts": {
+      "open": 8,
+      "high": 3
+    }
+  },
+  "spendByCategory": [
+    {
+      "categoryId": "CAT-SEMI",
+      "categoryName": "Semiconductors",
+      "totalSpend": 17765929.0,
+      "poCount": 82,
+      "share": 0.548
+    },
+    {
+      "categoryId": "CAT-PCB",
+      "categoryName": "PCBs",
+      "totalSpend": 5688105.0,
+      "poCount": 37,
+      "share": 0.175
+    },
+    {
+      "categoryId": "CAT-BATT",
+      "categoryName": "Batteries",
+      "totalSpend": 5486448.5,
+      "poCount": 28,
+      "share": 0.169
+    },
+    {
+      "categoryId": "CAT-DISP",
+      "categoryName": "Displays",
+      "totalSpend": 2557067.0,
+      "poCount": 19,
+      "share": 0.079
+    },
+    {
+      "categoryId": "CAT-CONN",
+      "categoryName": "Connectors",
+      "totalSpend": 902183.0,
+      "poCount": 28,
+      "share": 0.028
+    },
+    {
+      "categoryId": "CAT-PASS",
+      "categoryName": "Passive Components",
+      "totalSpend": 31495.5,
+      "poCount": 26,
+      "share": 0.001
+    }
+  ],
+  "onTimeTrend": [
+    {
+      "month": "2025-12",
+      "onTimeDeliveryRate": 0.913,
+      "lowestRate": 0.856,
+      "lowestSupplierName": "Atlas Board Works"
+    },
+    {
+      "month": "2026-01",
+      "onTimeDeliveryRate": 0.913,
+      "lowestRate": 0.866,
+      "lowestSupplierName": "Aurora PCB Group"
+    },
+    {
+      "month": "2026-02",
+      "onTimeDeliveryRate": 0.911,
+      "lowestRate": 0.852,
+      "lowestSupplierName": "Atlas Board Works"
+    },
+    {
+      "month": "2026-03",
+      "onTimeDeliveryRate": 0.911,
+      "lowestRate": 0.852,
+      "lowestSupplierName": "Atlas Board Works"
+    },
+    {
+      "month": "2026-04",
+      "onTimeDeliveryRate": 0.911,
+      "lowestRate": 0.856,
+      "lowestSupplierName": "Atlas Board Works"
+    },
+    {
+      "month": "2026-05",
+      "onTimeDeliveryRate": 0.911,
+      "lowestRate": 0.858,
+      "lowestSupplierName": "Zenith Semiconductor"
+    },
+    {
+      "month": "2026-06",
+      "onTimeDeliveryRate": 0.915,
+      "lowestRate": 0.871,
+      "lowestSupplierName": "Zenith Semiconductor"
+    },
+    {
+      "month": "2026-07",
+      "onTimeDeliveryRate": 0.914,
+      "lowestRate": 0.867,
+      "lowestSupplierName": "Halden Circuits"
+    },
+    {
+      "month": "2026-08",
+      "onTimeDeliveryRate": 0.908,
+      "lowestRate": 0.86,
+      "lowestSupplierName": "Halden Circuits"
+    },
+    {
+      "month": "2026-09",
+      "onTimeDeliveryRate": 0.902,
+      "lowestRate": 0.835,
+      "lowestSupplierName": "Meridian Components"
+    },
+    {
+      "month": "2026-10",
+      "onTimeDeliveryRate": 0.9,
+      "lowestRate": 0.796,
+      "lowestSupplierName": "Meridian Components"
+    },
+    {
+      "month": "2026-11",
+      "onTimeDeliveryRate": 0.898,
+      "lowestRate": 0.734,
+      "lowestSupplierName": "Meridian Components"
+    }
+  ],
+  "alerts": [
+    {
+      "id": "ALT-002",
+      "supplierId": "SUP-001",
+      "supplierName": "Meridian Components",
+      "severity": "High",
+      "message": "Quality defect: Solder joint defects found in incoming inspection of lot 4471",
+      "createdDate": "2026-10-21"
+    },
+    {
+      "id": "ALT-001",
+      "supplierId": "SUP-001",
+      "supplierName": "Meridian Components",
+      "severity": "High",
+      "message": "Delivery delay: Port congestion at Shenzhen is delaying outbound shipments",
+      "createdDate": "2026-10-02"
+    },
+    {
+      "id": "ALT-008",
+      "supplierId": "SUP-001",
+      "supplierName": "Meridian Components",
+      "severity": "High",
+      "message": "On-time delivery fell below the 85% threshold",
+      "createdDate": "2026-09-30"
+    },
+    {
+      "id": "ALT-006",
+      "supplierId": "SUP-014",
+      "supplierName": "Ironwood Power Cells",
+      "severity": "Medium",
+      "message": "Quality defect: Routine supplier review finding",
+      "createdDate": "2026-10-18"
+    },
+    {
+      "id": "ALT-004",
+      "supplierId": "SUP-002",
+      "supplierName": "Halden Circuits",
+      "severity": "Medium",
+      "message": "Financial: Credit rating downgraded by one notch",
+      "createdDate": "2026-10-11"
+    },
+    {
+      "id": "ALT-003",
+      "supplierId": "SUP-001",
+      "supplierName": "Meridian Components",
+      "severity": "Medium",
+      "message": "Capacity: Supplier reported reduced wafer allocation for Q4",
+      "createdDate": "2026-09-10"
+    },
+    {
+      "id": "ALT-007",
+      "supplierId": "SUP-015",
+      "supplierName": "Zenith Semiconductor",
+      "severity": "Medium",
+      "message": "Financial: Routine supplier review finding",
+      "createdDate": "2026-08-29"
+    },
+    {
+      "id": "ALT-005",
+      "supplierId": "SUP-006",
+      "supplierName": "Brightline Capacitors",
+      "severity": "Medium",
+      "message": "Geopolitical: Routine supplier review finding",
+      "createdDate": "2026-08-18"
+    }
+  ],
+  "topRiskSuppliers": [
+    {
+      "supplierId": "SUP-001",
+      "supplierName": "Meridian Components",
+      "riskScore": 85,
+      "regionName": "Asia-Pacific",
+      "categoryName": "Semiconductors",
+      "onTimeDeliveryRate": 0.734,
+      "openHighRisks": 2
+    },
+    {
+      "supplierId": "SUP-002",
+      "supplierName": "Halden Circuits",
+      "riskScore": 77,
+      "regionName": "Europe",
+      "categoryName": "PCBs",
+      "onTimeDeliveryRate": 0.805,
+      "openHighRisks": 0
+    },
+    {
+      "supplierId": "SUP-005",
+      "supplierName": "Polaris Passives",
+      "riskScore": 56,
+      "regionName": "Asia-Pacific",
+      "categoryName": "Passive Components",
+      "onTimeDeliveryRate": 0.874,
+      "openHighRisks": 0
+    },
+    {
+      "supplierId": "SUP-014",
+      "supplierName": "Ironwood Power Cells",
+      "riskScore": 53,
+      "regionName": "North America",
+      "categoryName": "Batteries",
+      "onTimeDeliveryRate": 0.914,
+      "openHighRisks": 0
+    },
+    {
+      "supplierId": "SUP-017",
+      "supplierName": "Aurora PCB Group",
+      "riskScore": 48,
+      "regionName": "Asia-Pacific",
+      "categoryName": "PCBs",
+      "onTimeDeliveryRate": 0.86,
+      "openHighRisks": 0
+    }
+  ]
+}

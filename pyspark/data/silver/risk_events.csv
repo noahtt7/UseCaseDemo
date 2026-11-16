@@ -1,0 +1,16 @@
+id,supplier_id,type,severity,description,detected_date,resolved
+RSK-007,SUP-006,Geopolitical,Medium,Routine supplier review finding,2026-08-18,False
+RSK-006,SUP-005,Delivery delay,Low,Routine supplier review finding,2026-10-30,True
+RSK-004,SUP-001,Delivery delay,Low,Single late shipment due to customs inspection,2026-08-14,True
+RSK-012,SUP-014,Quality defect,Medium,Routine supplier review finding,2026-10-18,False
+RSK-005,SUP-002,Financial,Medium,Credit rating downgraded by one notch,2026-10-11,False
+RSK-011,SUP-013,Delivery delay,Low,Routine supplier review finding,2026-09-21,False
+RSK-009,SUP-010,Financial,Low,Routine supplier review finding,2026-09-28,False
+RSK-002,SUP-001,Quality defect,High,Solder joint defects found in incoming inspection of lot 4471,2026-10-21,False
+RSK-015,SUP-020,Capacity,Low,Routine supplier review finding,2026-09-02,False
+RSK-014,SUP-017,Geopolitical,Low,Routine supplier review finding,2026-11-08,True
+RSK-013,SUP-015,Financial,Medium,Routine supplier review finding,2026-08-29,False
+RSK-003,SUP-001,Capacity,Medium,Supplier reported reduced wafer allocation for Q4,2026-09-10,False
+RSK-010,SUP-011,Quality defect,Low,Routine supplier review finding,2026-09-18,True
+RSK-001,SUP-001,Delivery delay,High,Port congestion at Shenzhen is delaying outbound shipments,2026-10-02,False
+RSK-008,SUP-009,Capacity,Low,Routine supplier review finding,2026-11-08,True

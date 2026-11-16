@@ -1,0 +1,21 @@
+supplier_id,supplier_name,category_id,category_name,region_name,contract_status,open_po_count,open_po_value,delayed_shipments,delivered_90d,open_risks,open_high_risks,latest_month,latest_risk_score,latest_on_time_rate,on_time_rate_90d
+SUP-001,Meridian Components,CAT-SEMI,Semiconductors,Asia-Pacific,Under Review,7,3292323.0,0,39,3,2,2026-11,85,0.734,0.821
+SUP-002,Halden Circuits,CAT-PCB,PCBs,Europe,Active,1,177288.0,0,10,1,0,2026-11,77,0.805,0.7
+SUP-003,Orion Semiconductor,CAT-SEMI,Semiconductors,North America,Active,3,294142.0,0,6,0,0,2026-11,26,0.893,1.0
+SUP-004,Kestrel Microsystems,CAT-SEMI,Semiconductors,Asia-Pacific,Active,0,0.0,0,6,0,0,2026-11,32,0.96,1.0
+SUP-005,Polaris Passives,CAT-PASS,Passive Components,Asia-Pacific,Active,3,3408.5,0,10,0,0,2026-11,56,0.874,1.0
+SUP-006,Brightline Capacitors,CAT-PASS,Passive Components,Europe,Active,1,35.0,0,6,1,0,2026-11,22,0.961,1.0
+SUP-007,Atlas Board Works,CAT-PCB,PCBs,North America,Active,2,314752.5,0,4,0,0,2026-11,29,0.856,1.0
+SUP-008,Sakura Flex Circuits,CAT-PCB,PCBs,Asia-Pacific,Active,0,0.0,0,10,0,0,2026-11,22,0.924,0.9
+SUP-009,Nordic Connect,CAT-CONN,Connectors,Europe,Active,2,138820.0,0,3,0,0,2026-11,35,0.885,1.0
+SUP-010,Pinnacle Connectors,CAT-CONN,Connectors,North America,Active,1,2734.0,0,7,1,0,2026-11,28,0.953,1.0
+SUP-011,Lumen Display Co,CAT-DISP,Displays,Asia-Pacific,Active,0,0.0,0,2,0,0,2026-11,32,0.894,1.0
+SUP-012,Vivid Optics,CAT-DISP,Displays,Asia-Pacific,Under Review,1,34090.0,0,8,0,0,2026-11,43,0.934,0.875
+SUP-013,Voltaic Energy,CAT-BATT,Batteries,Asia-Pacific,Active,3,365720.0,1,4,1,0,2026-11,9,0.974,1.0
+SUP-014,Ironwood Power Cells,CAT-BATT,Batteries,North America,Active,1,25983.0,1,8,1,0,2026-11,53,0.914,0.875
+SUP-015,Zenith Semiconductor,CAT-SEMI,Semiconductors,Europe,Active,3,494839.0,0,7,1,0,2026-11,21,0.884,0.857
+SUP-016,Cobalt Resistors,CAT-PASS,Passive Components,North America,Active,5,12200.5,0,2,0,0,2026-11,42,0.901,1.0
+SUP-017,Aurora PCB Group,CAT-PCB,PCBs,Asia-Pacific,Active,4,952748.5,0,8,0,0,2026-11,48,0.86,1.0
+SUP-018,Falcon Interconnect,CAT-CONN,Connectors,Asia-Pacific,Expired,2,64320.0,0,6,0,0,2026-11,48,0.881,1.0
+SUP-019,Summit Display Tech,CAT-DISP,Displays,North America,Active,3,434383.0,1,8,0,0,2026-11,45,0.908,0.625
+SUP-020,Ember Battery Systems,CAT-BATT,Batteries,Europe,Active,4,346081.5,0,8,1,0,2026-11,31,0.96,1.0
