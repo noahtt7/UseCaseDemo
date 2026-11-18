@@ -37,6 +37,143 @@ def infer_category(message: str) -> str:
         return "Capacity"
     return "Delivery"
 
+# executive ontology APIs
+@app.get("/ontology/executive-summary")
+def get_executive_summary():
+    with driver.session() as session:
+        # 1. Supplier KPIs & Top 5 Risk Suppliers
+        supplier_res = session.run("""
+            MATCH (s:Supplier)
+            OPTIONAL MATCH (s)-[:HAS_ALERT]->(a:Alert {status: 'Open'})
+            WITH s, count(CASE WHEN a.severity = 'High' THEN 1 END) AS openHighRisks
+            RETURN s.supplierId AS supplierId,
+                   s.name AS supplierName,
+                   s.latestRiskScore AS riskScore,
+                   s.region AS regionName,
+                   s.category AS categoryName,
+                   s.onTimeDeliveryRate AS onTimeDeliveryRate,
+                   s.status AS status,
+                   openHighRisks
+            ORDER BY s.latestRiskScore DESC
+        """)
+        suppliers = [dict(r) for r in supplier_res]
+
+        total_suppliers = len(suppliers)
+        active_suppliers = sum(
+            1 for s in suppliers if str(s.get("status", "Active")).lower() == "active"
+        )
+        top_risk_suppliers = [
+            {
+                "supplierId": s["supplierId"],
+                "supplierName": s["supplierName"],
+                "riskScore": s["riskScore"] or 0,
+                "regionName": s["regionName"],
+                "categoryName": s["categoryName"],
+                "onTimeDeliveryRate": s["onTimeDeliveryRate"] or 0.0,
+                "openHighRisks": s["openHighRisks"] or 0,
+            }
+            for s in suppliers[:5]
+        ]
+
+        # 2. Open Purchase Orders KPI
+        po_res = session.run("""
+            MATCH (p:PurchaseOrder)
+            WHERE toLower(p.status) IN ['open', 'in transit', 'pending', 'delayed']
+            RETURN count(p) AS count, coalesce(sum(p.value), 0.0) AS value
+        """).single()
+
+        # 3. Spend by Category (from PurchaseOrders linked to Suppliers)
+        spend_res = session.run("""
+            MATCH (s:Supplier)-[:ISSUED_PO]->(p:PurchaseOrder)
+            WITH s.category AS categoryName,
+                 count(p) AS poCount,
+                 coalesce(sum(p.value), 0.0) AS totalSpend
+            ORDER BY totalSpend DESC
+            RETURN categoryName, poCount, totalSpend
+        """)
+        spend_rows = [dict(r) for r in spend_res]
+        grand_total_spend = sum(r["totalSpend"] for r in spend_rows) or 1.0
+        spend_by_category = [
+            {
+                "categoryId": f"CAT-{r['categoryName'][:4].upper()}",
+                "categoryName": r["categoryName"],
+                "totalSpend": round(r["totalSpend"], 2),
+                "poCount": r["poCount"],
+                "share": round(r["totalSpend"] / grand_total_spend, 3),
+            }
+            for r in spend_rows
+        ]
+
+        # 4. Open Alerts Feed & Alert KPIs (reflects live FlagSupplier actions!)
+        alerts_res = session.run("""
+            MATCH (s:Supplier)-[:HAS_ALERT]->(a:Alert)
+            WHERE a.status = 'Open' OR a.status IS NULL
+            RETURN a.id AS id,
+                   s.supplierId AS supplierId,
+                   s.name AS supplierName,
+                   a.severity AS severity,
+                   coalesce(a.description, a.type, 'Risk alert') AS message,
+                   a.createdDate AS createdDate
+            ORDER BY
+              CASE a.severity WHEN 'High' THEN 1 WHEN 'Medium' THEN 2 ELSE 3 END,
+              a.createdDate DESC
+        """)
+        alerts = [dict(r) for r in alerts_res]
+        open_alerts_count = len(alerts)
+        high_alerts_count = sum(1 for a in alerts if a.get("severity") == "High")
+
+        # 5. 12-Month On-Time Delivery Trend from Shipments
+        trend_res = session.run("""
+            MATCH (s:Supplier)-[:ISSUED_PO]->(:PurchaseOrder)-[:SHIPPED_VIA]->(sh:Shipment)
+            WHERE sh.plannedArrivalDate IS NOT NULL AND sh.actualArrivalDate IS NOT NULL
+              AND NOT isNaN(sh.actualArrivalDate)
+            WITH substring(toString(sh.plannedArrivalDate), 0, 7) AS month,
+                 s.name AS supplierName,
+                 CASE WHEN toString(sh.actualArrivalDate) <= toString(sh.plannedArrivalDate) THEN 1.0 ELSE 0.0 END AS onTime
+            WITH month, supplierName, avg(onTime) AS supplierRate, count(*) AS cnt
+            ORDER BY month ASC, supplierRate ASC
+            WITH month,
+                 sum(supplierRate * cnt) / sum(cnt) AS overallRate,
+                 collect({name: supplierName, rate: supplierRate})[0] AS lowest
+            RETURN month,
+                   round(overallRate, 3) AS onTimeDeliveryRate,
+                   round(lowest.rate, 3) AS lowestRate,
+                   lowest.name AS lowestSupplierName
+            ORDER BY month ASC
+        """)
+        on_time_trend = [dict(r) for r in trend_res][-12:]
+
+        latest_pt = on_time_trend[-1] if on_time_trend else {"month": "2026-11", "onTimeDeliveryRate": 0.9}
+        prev_pt = on_time_trend[-2] if len(on_time_trend) > 1 else latest_pt
+
+        return {
+            "asOfDate": date.today().isoformat(),
+            "kpis": {
+                "openPurchaseOrders": {
+                    "count": po_res["count"] if po_res else 0,
+                    "value": round(po_res["value"], 2) if po_res else 0.0,
+                },
+                "onTimeDelivery": {
+                    "month": latest_pt["month"],
+                    "rate": latest_pt["onTimeDeliveryRate"],
+                    "previousMonth": prev_pt["month"],
+                    "previousRate": prev_pt["onTimeDeliveryRate"],
+                    "target": 0.85,
+                },
+                "activeSuppliers": {
+                    "active": active_suppliers,
+                    "total": total_suppliers,
+                },
+                "alerts": {
+                    "open": open_alerts_count,
+                    "high": high_alerts_count,
+                },
+            },
+            "spendByCategory": spend_by_category,
+            "onTimeTrend": on_time_trend,
+            "alerts": alerts,
+            "topRiskSuppliers": top_risk_suppliers,
+        }
 
 # 1. ObjectSet Search & Multi-Facet Filter Query (FR-02.1 & FR-02.2)
 @app.get("/ontology/suppliers")
