@@ -1,5 +1,22 @@
 import type { SupplierObject, SupplierQueryFilters, RiskLevel, PerformanceTier } from "../suppliers/types";
 
+const ONTOLOGY_API = "http://localhost:8000/ontology";
+
+export async function querySuppliers(
+  filters?: Partial<SupplierQueryFilters>
+): Promise<SupplierObject[]> {
+  const params = new URLSearchParams();
+  if (filters?.search) params.set("search", filters.search);
+  if (filters?.region) params.set("region", filters.region);
+  if (filters?.category) params.set("category", filters.category);
+  if (filters?.riskLevel) params.set("riskLevel", filters.riskLevel);
+  if (filters?.performance) params.set("performance", filters.performance);
+
+  const res = await fetch(`${ONTOLOGY_API}/suppliers?${params.toString()}`);
+  if (!res.ok) throw new Error(`Ontology query failed: ${res.statusText}`);
+  return res.json();
+}
+
 function getRiskLevel(score: number): RiskLevel {
   if (score >= 70) return "High";
   if (score >= 45) return "Medium";
@@ -61,29 +78,29 @@ const SUPPLIER_OBJECTS: SupplierObject[] = GOLD_SCORECARD_ROWS.map((row) => ({
 /**
  * Simulates an OSDK ObjectSet query: client(Supplier).where(...)
  */
-export async function querySuppliers(filters?: Partial<SupplierQueryFilters>): Promise<SupplierObject[]> {
-  if (!filters) return SUPPLIER_OBJECTS;
+// export async function querySuppliers(filters?: Partial<SupplierQueryFilters>): Promise<SupplierObject[]> {
+//   if (!filters) return SUPPLIER_OBJECTS;
 
-  const q = (filters.search ?? "").trim().toLowerCase();
+//   const q = (filters.search ?? "").trim().toLowerCase();
 
-  return SUPPLIER_OBJECTS.filter((s) => {
-    const matchesSearch =
-      !q ||
-      s.name.toLowerCase().includes(q) ||
-      s.supplierId.toLowerCase().includes(q);
+//   return SUPPLIER_OBJECTS.filter((s) => {
+//     const matchesSearch =
+//       !q ||
+//       s.name.toLowerCase().includes(q) ||
+//       s.supplierId.toLowerCase().includes(q);
 
-    const matchesRegion =
-      !filters.region || filters.region === "all" || s.region === filters.region;
+//     const matchesRegion =
+//       !filters.region || filters.region === "all" || s.region === filters.region;
 
-    const matchesCategory =
-      !filters.category || filters.category === "all" || s.category === filters.category;
+//     const matchesCategory =
+//       !filters.category || filters.category === "all" || s.category === filters.category;
 
-    const matchesRisk =
-      !filters.riskLevel || filters.riskLevel === "all" || s.riskLevel === filters.riskLevel;
+//     const matchesRisk =
+//       !filters.riskLevel || filters.riskLevel === "all" || s.riskLevel === filters.riskLevel;
 
-    const matchesPerformance =
-      !filters.performance || filters.performance === "all" || s.performanceTier === filters.performance;
+//     const matchesPerformance =
+//       !filters.performance || filters.performance === "all" || s.performanceTier === filters.performance;
 
-    return matchesSearch && matchesRegion && matchesCategory && matchesRisk && matchesPerformance;
-  });
-}
+//     return matchesSearch && matchesRegion && matchesCategory && matchesRisk && matchesPerformance;
+//   });
+//}

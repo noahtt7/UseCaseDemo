@@ -12,6 +12,8 @@ import type {
 } from "./supplier-overview/types";
 import type { SupplierObject } from "./suppliers/types";
 
+const ONTOLOGY_API = "http://localhost:8000/ontology";
+
 function parseCsvRows(csvText: string): Record<string, string>[] {
   const lines = csvText.trim().split(/\r?\n/);
   if (lines.length < 2) return [];
@@ -161,29 +163,9 @@ function buildAipSummary(supplier: SupplierObject, events: RiskEventRecord[]) {
 }
 
 export async function getSupplierOverview(supplierId: string): Promise<SupplierOverviewData> {
-  const all = await querySuppliers();
-  const supplier = all.find((s) => s.supplierId === supplierId) ?? all[0];
-
-  const purchaseOrders = ALL_PURCHASE_ORDERS
-    .filter((po) => po.supplierId === supplier.supplierId)
-    .sort((a, b) => b.orderDate.localeCompare(a.orderDate));
-
-  const shipments = ALL_SHIPMENTS
-    .filter((s) => s.supplierId === supplier.supplierId)
-    .sort((a, b) => b.plannedShipDate.localeCompare(a.plannedShipDate));
-
-  const riskEvents = riskEventsStore.filter((e) => e.supplierId === supplier.supplierId);
-  const correctiveActions = correctiveActionsStore.filter((a) => a.supplierId === supplier.supplierId);
-
-  return {
-    supplier,
-    monthlyTrend: buildMonthlySeries(supplier, purchaseOrders),
-    riskEvents,
-    correctiveActions,
-    purchaseOrders,
-    shipments,
-    aipSummary: buildAipSummary(supplier, riskEvents),
-  };
+  const res = await fetch(`${ONTOLOGY_API}/suppliers/${encodeURIComponent(supplierId)}`);
+  if (!res.ok) throw new Error(`Failed to traverse Supplier graph: ${res.statusText}`);
+  return res.json();
 }
 
 export async function executeFlagSupplierAction(input: {
@@ -192,17 +174,13 @@ export async function executeFlagSupplierAction(input: {
   severity: RiskEventRecord["severity"];
   description: string;
 }): Promise<RiskEventRecord> {
-  const newEvent: RiskEventRecord = {
-    eventId: `ALT-${String(riskEventsStore.length + 1).padStart(3, "0")}`,
-    supplierId: input.supplierId,
-    category: input.category,
-    severity: input.severity,
-    description: input.description,
-    detectedDate: "2026-11-16",
-    status: "Open",
-  };
-  riskEventsStore = [newEvent, ...riskEventsStore];
-  return newEvent;
+  const res = await fetch(`${ONTOLOGY_API}/actions/flag-supplier`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(input),
+  });
+  if (!res.ok) throw new Error(`FlagSupplier action failed: ${res.statusText}`);
+  return res.json();
 }
 
 export async function executeCreateCorrectiveAction(input: {
@@ -212,16 +190,11 @@ export async function executeCreateCorrectiveAction(input: {
   owner: string;
   dueDate: string;
 }): Promise<CorrectiveActionRecord> {
-  const newAction: CorrectiveActionRecord = {
-    actionId: `CAPA-${105 + correctiveActionsStore.length}`,
-    supplierId: input.supplierId,
-    title: input.title,
-    remediationSteps: input.remediationSteps,
-    owner: input.owner,
-    dueDate: input.dueDate,
-    status: "Open",
-    createdAt: "2026-11-16",
-  };
-  correctiveActionsStore = [newAction, ...correctiveActionsStore];
-  return newAction;
+  const res = await fetch(`${ONTOLOGY_API}/actions/corrective-action`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(input),
+  });
+  if (!res.ok) throw new Error(`CreateCorrectiveAction failed: ${res.statusText}`);
+  return res.json();
 }
